@@ -1,27 +1,223 @@
 [
   {
-    "id": "openclaw-team-share-v2",
-    "title": "OpenClaw Team Share v2",
-    "description": "A presentation deck showing how OpenClaw became a practical system for notes, reminders, and day-to-day workflows.",
-    "category": "AI Product & Practice",
+    "id": "longform-studio-demo",
+    "kind": "demo",
+    "title": "长图工坊 · Longform Studio",
+    "description": "AI 商详长图与系列海报工作台：采用「含字参考稿 → 视觉提取排版 → 无字底图重生 → 工程矢量叠字」方案 B，支持原位双击改字、多色/渐变排版、单屏重绘与无损导出。",
+    "category": "Live AI Demos",
     "tags": [
-      "OpenClaw",
-      "Workflow"
+      "Longform",
+      "Image Gen",
+      "Vector Overlay",
+      "Container Apps"
+    ],
+    "host": "Azure Container Apps",
+    "status": "live",
+    "url": "https://ca-longform-dev-bd66.greentree-8fee5241.southeastasia.azurecontainerapps.io/",
+    "detailPath": "slides/longform-studio.html",
+    "audience": "team",
+    "visibility": "public",
+    "featured": true,
+    "updated": "2026-12-08"
+  },
+  {
+    "id": "azure-voice-studio-demo",
+    "kind": "demo",
+    "title": "Azure Speech 音色工坊",
+    "description": "Azure Speech 神经语音音色试听与选型平台，支持多语种、多风格音色在线试听、情感与语速调节及快速对比筛选。",
+    "category": "Live AI Demos",
+    "tags": [
+      "Azure Speech",
+      "TTS",
+      "Voice Gallery",
+      "Container Apps"
+    ],
+    "host": "Azure Container Apps",
+    "status": "live",
+    "url": "https://azure-voice-studio.kindpond-fa38c79a.swedencentral.azurecontainerapps.io/",
+    "audience": "team",
+    "visibility": "public",
+    "featured": true,
+    "updated": "2026-11-28"
+  },
+  {
+    "id": "live-speech-desk-demo",
+    "kind": "demo",
+    "title": "Live Speech Desk · 智能分章节会议纪要平台",
+    "description": "基于 Azure Speech 实时语音转写与大模型的会议智能工作台，支持实时字幕、说话人区分与自动分章节会议纪要提炼。",
+    "category": "Live AI Demos",
+    "tags": [
+      "Azure Speech",
+      "Meeting Minutes",
+      "Realtime",
+      "Container Apps"
+    ],
+    "host": "Azure Container Apps",
+    "status": "live",
+    "url": "https://ca-realtime-speech-demo.yellowisland-996c2ab2.eastasia.azurecontainerapps.io/",
+    "audience": "team",
+    "visibility": "public",
+    "featured": true,
+    "updated": "2026-11-20"
+  },
+  {
+    "id": "foundry-image-video-bench",
+    "kind": "demo",
+    "title": "Foundry Image & Video Bench · 多模型生图生视频比对台",
+    "description": "基于 Microsoft Foundry 的多模型图像与视频生成同屏评测工作台，支持统一 Prompt 下横向对比不同视觉模型的出图与视频质量。",
+    "category": "Live AI Demos",
+    "tags": [
+      "Microsoft Foundry",
+      "Image Gen",
+      "Video Gen",
+      "Arena"
+    ],
+    "host": "Azure Container Apps",
+    "status": "live",
+    "url": "https://ca-foundry-image-arena.salmonground-7fe87f2b.swedencentral.azurecontainerapps.io/",
+    "audience": "team",
+    "visibility": "public",
+    "featured": false,
+    "updated": "2026-11-18"
+  },
+  {
+    "id": "foundry-voice-agent-studio",
+    "kind": "demo",
+    "title": "Foundry Voice Agent Studio · 语音智能体演示台",
+    "description": "低延迟实时语音对话智能体交互原型，集成端到端语音对话、多轮上下文理解与工具调用演示。",
+    "category": "Live AI Demos",
+    "tags": [
+      "Microsoft Foundry",
+      "Voice Agent",
+      "Realtime",
+      "Container Apps"
+    ],
+    "host": "Azure Container Apps",
+    "status": "live",
+    "url": "https://voice-agent-demo.bluepond-0af6e2e8.southeastasia.azurecontainerapps.io/",
+    "audience": "team",
+    "visibility": "public",
+    "featured": false,
+    "updated": "2026-11-12"
+  },
+  {
+    "id": "litellm-copilot-gateway",
+    "kind": "demo",
+    "title": "LiteLLM AI Gateway（基于 GitHub Copilot 构建）",
+    "description": "借助 GitHub Copilot 构建并部署于 Azure Container Apps 的统一模型网关与 LiteLLM 管理面板，支持多模型路由、密钥分发与用量观测。",
+    "category": "Live AI Demos",
+    "tags": [
+      "LiteLLM",
+      "GitHub Copilot",
+      "AI Gateway",
+      "Container Apps"
+    ],
+    "host": "Azure Container Apps",
+    "status": "live",
+    "url": "https://ghcp-gateway.livelyplant-81ecf20f.southeastasia.azurecontainerapps.io/ui",
+    "audience": "team",
+    "visibility": "public",
+    "featured": false,
+    "updated": "2026-11-05"
+  },
+  {
+    "id": "enterprise-account-workbench",
+    "kind": "demo",
+    "title": "企业大客户关系工作台 · Account Workbench",
+    "description": "面向重点大客户经营的一体化 AI 关系与商机工作台，聚合项目进展、会议纪要、关键干系人与行动洞察（需组织 Entra ID 登录）。",
+    "category": "Live AI Demos",
+    "tags": [
+      "Account CRM",
+      "Workbench",
+      "Entra SSO",
+      "App Service"
+    ],
+    "host": "Azure App Service",
+    "status": "sso",
+    "url": "https://midea-account-workbench.azurewebsites.net/",
+    "audience": "team",
+    "visibility": "public",
+    "featured": false,
+    "updated": "2026-10-28"
+  },
+  {
+    "id": "copilot-ubb-cost-optimization",
+    "kind": "deck",
+    "title": "GitHub Copilot 成本优化 · UBB 时代",
+    "description": "面向按量计费（UBB）阶段的 GitHub Copilot 成本治理与配额优化指南，拆解高频消耗场景与降本策略。",
+    "category": "GitHub Copilot",
+    "tags": [
+      "GitHub Copilot",
+      "UBB",
+      "FinOps"
     ],
     "audience": "team",
     "visibility": "public",
-    "path": "slides/openclaw-team-share-v2.html",
-    "featured": true,
-    "updated": "2026-03-17"
+    "path": "slides/copilot-ubb-cost-optimization.html",
+    "featured": false,
+    "updated": "2026-06-04"
+  },
+  {
+    "id": "github-copilot-customer-deck",
+    "kind": "deck",
+    "title": "GitHub Copilot 深度介绍 | AI-Native Software Development",
+    "description": "面向企业客户的 GitHub Copilot 全景介绍，涵盖 AI 原生软件研发范式、Coding Agent 协作流与安全治理。",
+    "category": "GitHub Copilot",
+    "tags": [
+      "GitHub Copilot",
+      "AI-Native",
+      "Enterprise"
+    ],
+    "audience": "team",
+    "visibility": "public",
+    "path": "slides/github-copilot-customer-deck.html",
+    "featured": false,
+    "updated": "2026-05-19"
+  },
+  {
+    "id": "copilot-best-practices-claude",
+    "kind": "deck",
+    "title": "让 Copilot 真正读懂你的 OA 系统 · 工程化最佳实践",
+    "description": "复杂企业内部 OA 系统接入 GitHub Copilot 的工程化实践，聚焦上下文组织、自定义指令与代码库规范沉淀。",
+    "category": "GitHub Copilot",
+    "tags": [
+      "GitHub Copilot",
+      "OA",
+      "Best Practice"
+    ],
+    "audience": "team",
+    "visibility": "public",
+    "path": "slides/copilot-best-practices-claude.html",
+    "featured": false,
+    "updated": "2026-05-15"
+  },
+  {
+    "id": "copilot-ubb-deck",
+    "kind": "deck",
+    "title": "GitHub Copilot 计费革命 // UBB 来了",
+    "description": "解读 GitHub Copilot UBB（按量计费）模式变革、Premium Requests 机制以及企业采购与评估要点。",
+    "category": "GitHub Copilot",
+    "tags": [
+      "GitHub Copilot",
+      "UBB",
+      "Pricing"
+    ],
+    "audience": "team",
+    "visibility": "public",
+    "path": "slides/copilot-ubb-deck.html",
+    "featured": false,
+    "updated": "2026-05-15"
   },
   {
     "id": "github-copilot-report",
+    "kind": "deck",
     "title": "GitHub Copilot — 2026 Q1 Report",
-    "description": "A quarterly update deck summarizing GitHub Copilot releases, AI-native development patterns, and CLI best practices.",
+    "description": "2026 Q1 GitHub Copilot 季度进展复盘，汇总核心产品发布、AI 原生研发模式演进与 CLI 最佳实践。",
     "category": "GitHub Copilot",
     "tags": [
-      "Copilot",
-      "Report"
+      "GitHub Copilot",
+      "Quarterly Report",
+      "CLI"
     ],
     "audience": "team",
     "visibility": "public",
@@ -30,22 +226,129 @@
     "updated": "2026-03-19"
   },
   {
-    "id": "interview-analysis-slides",
-    "title": "AI PM Interview Analysis",
-    "description": "An analysis deck that distills interview findings, recurring themes, and product insights for AI-era PM roles.",
-    "category": "AI Product & Practice",
+    "id": "midea-agent-eval-guardrails",
+    "kind": "deck",
+    "title": "Agent Evaluation, Guardrails & Observability",
+    "description": "企业级 AI Agent 评测体系、安全护栏与全链路可观测性架构演示，覆盖离线基准、在线风控与遥测追踪。",
+    "category": "Azure & AI Architecture",
     "tags": [
-      "Interview",
-      "Analysis"
+      "Agent",
+      "Evaluation",
+      "Guardrails",
+      "Observability"
     ],
     "audience": "team",
     "visibility": "public",
-    "path": "slides/interview-analysis-slides.html",
+    "path": "slides/midea-agent-eval-guardrails.html",
     "featured": false,
-    "updated": "2026-03-19"
+    "updated": "2026-05-27"
+  },
+  {
+    "id": "azure-translator-slides",
+    "kind": "deck",
+    "title": "Azure Translator · 深度解析",
+    "description": "Azure AI Translator 能力与企业级落地解析，涵盖定制翻译、文档翻译、术语表管理与多语种全球化场景。",
+    "category": "Azure & AI Architecture",
+    "tags": [
+      "Azure AI",
+      "Translator",
+      "Localization"
+    ],
+    "audience": "team",
+    "visibility": "public",
+    "path": "slides/azure-translator-slides.html",
+    "featured": false,
+    "updated": "2026-04-02"
+  },
+  {
+    "id": "medical-insights-hub-azure",
+    "kind": "deck",
+    "title": "Medical Insights Hub — Azure Architecture",
+    "description": "医疗行业智能洞察中心 Azure 参考架构，串联多源医疗数据接入、检索增强分析与合规安全边界。",
+    "category": "Azure & AI Architecture",
+    "tags": [
+      "Azure",
+      "Healthcare",
+      "Architecture"
+    ],
+    "audience": "team",
+    "visibility": "public",
+    "path": "slides/medical-insights-hub-azure.html",
+    "featured": false,
+    "updated": "2026-04-01"
+  },
+  {
+    "id": "midea-kuka-ai-image-gallery",
+    "kind": "deck",
+    "title": "Industrial & Home AI Image Use Case Gallery",
+    "description": "65 个基于 gpt-image-2 生成的制造业与智能硬件 AI 视觉场景案例集，三栏可点击放大审阅画廊。",
+    "category": "AI Product & Practice",
+    "tags": [
+      "AI Images",
+      "Foundry",
+      "Gallery",
+      "Showcase"
+    ],
+    "audience": "team",
+    "visibility": "public",
+    "path": "slides/midea-kuka-ai-image-gallery.html",
+    "featured": false,
+    "updated": "2026-07-09"
+  },
+  {
+    "id": "microsoft-ai-product-team-practices-slide",
+    "kind": "deck",
+    "title": "微软产品团队在 AI 时代的实践",
+    "description": "剖析微软产品团队在 AI 时代的工作方式演进：从需求探索、快速原型验证到人机协同决策机制。",
+    "category": "AI Product & Practice",
+    "tags": [
+      "AI Product",
+      "Methodology",
+      "Team Practice"
+    ],
+    "audience": "team",
+    "visibility": "public",
+    "path": "slides/microsoft-ai-product-team-practices-slide.html",
+    "featured": false,
+    "updated": "2026-06-01"
+  },
+  {
+    "id": "microsoft-product-design-ai-playbook",
+    "kind": "deck",
+    "title": "微软产品与设计团队的 AI 提效实践",
+    "description": "产品与设计团队的 AI 提效手册，拆解从用户洞察、交互原型到设计走查的高频提效工作流。",
+    "category": "AI Product & Practice",
+    "tags": [
+      "AI",
+      "Product Design",
+      "Playbook"
+    ],
+    "audience": "team",
+    "visibility": "public",
+    "path": "slides/microsoft-product-design-ai-playbook.html",
+    "featured": false,
+    "updated": "2026-04-14"
+  },
+  {
+    "id": "pm-ai-exponential-slide",
+    "kind": "deck",
+    "title": "PM on the AI Exponential — Slide Deck",
+    "description": "聚焦指数级 AI 演进周期下的产品经理能力重塑、产品边界重构与核心竞争力跃迁。",
+    "category": "AI Product & Practice",
+    "tags": [
+      "PM",
+      "AI Exponential",
+      "Strategy"
+    ],
+    "audience": "team",
+    "visibility": "public",
+    "path": "slides/pm-ai-exponential-slide.html",
+    "featured": false,
+    "updated": "2026-03-27"
   },
   {
     "id": "designer-discussion-report",
+    "kind": "deck",
     "title": "两场设计对谈匿名洞察报告",
     "description": "基于两场匿名化设计对谈整理的 HTML 报告，聚焦设计、AI 与研发协作的结构性洞察。",
     "category": "AI Product & Practice",
@@ -63,12 +366,14 @@
   },
   {
     "id": "call-to-action-slide-full",
+    "kind": "deck",
     "title": "Call to Action",
-    "description": "A published HTML deck added from a local source file.",
+    "description": "面向团队落地的 AI 行动倡议演示页，浓缩关键变革共识与下一步执行抓手。",
     "category": "AI Product & Practice",
     "tags": [
-      "Call",
-      "Action"
+      "Call to Action",
+      "Team",
+      "Adoption"
     ],
     "audience": "team",
     "visibility": "public",
@@ -77,178 +382,37 @@
     "updated": "2026-03-20"
   },
   {
-    "id": "pm-ai-exponential-slide",
-    "title": "PM on the AI Exponential — Slide Deck",
-    "description": "A shareable HTML slide deck published from a local source file.",
+    "id": "interview-analysis-slides",
+    "kind": "deck",
+    "title": "AI PM Interview Analysis",
+    "description": "系统梳理 AI 时代产品经理访谈洞察、高频共性主题与角色演进趋势。",
     "category": "AI Product & Practice",
     "tags": [
-      "PM",
-      "On",
-      "AI",
-      "Exponential"
+      "Interview",
+      "AI PM",
+      "Analysis"
     ],
     "audience": "team",
     "visibility": "public",
-    "path": "slides/pm-ai-exponential-slide.html",
+    "path": "slides/interview-analysis-slides.html",
     "featured": false,
-    "updated": "2026-03-27"
+    "updated": "2026-03-19"
   },
   {
-    "id": "medical-insights-hub-azure",
-    "title": "Medical Insights Hub — Azure Architecture",
-    "description": "A published HTML deck added from a local source file.",
-    "category": "Azure",
-    "tags": [
-      "Medical",
-      "Insights",
-      "Hub",
-      "Azure"
-    ],
-    "audience": "team",
-    "visibility": "public",
-    "path": "slides/medical-insights-hub-azure.html",
-    "featured": false,
-    "updated": "2026-04-01"
-  },
-  {
-    "id": "azure-translator-slides",
-    "title": "Azure Translator · 深度解析",
-    "description": "A published HTML deck added from a local source file.",
-    "category": "Azure",
-    "tags": [
-      "Azure",
-      "Translator"
-    ],
-    "audience": "team",
-    "visibility": "public",
-    "path": "slides/azure-translator-slides.html",
-    "featured": false,
-    "updated": "2026-04-02"
-  },
-  {
-    "id": "microsoft-product-design-ai-playbook",
-    "title": "微软产品与设计团队的 AI 提效实践",
-    "description": "A published HTML deck added from a local source file.",
+    "id": "openclaw-team-share-v2",
+    "kind": "deck",
+    "title": "OpenClaw Team Share v2",
+    "description": "展示如何将 OpenClaw 打造成日常笔记、提醒与自动化工作流实用系统的团队分享。",
     "category": "AI Product & Practice",
     "tags": [
-      "AI"
+      "OpenClaw",
+      "Personal Agent",
+      "Workflow"
     ],
     "audience": "team",
     "visibility": "public",
-    "path": "slides/microsoft-product-design-ai-playbook.html",
+    "path": "slides/openclaw-team-share-v2.html",
     "featured": false,
-    "updated": "2026-04-14"
-  },
-  {
-    "id": "copilot-best-practices-claude",
-    "title": "让 Copilot 真正读懂你的 OA 系统 · 工程化最佳实践",
-    "description": "A published HTML deck added from a local source file.",
-    "category": "GitHub Copilot",
-    "tags": [
-      "Copilot",
-      "OA"
-    ],
-    "audience": "team",
-    "visibility": "public",
-    "path": "slides/copilot-best-practices-claude.html",
-    "featured": false,
-    "updated": "2026-05-15"
-  },
-  {
-    "id": "copilot-ubb-deck",
-    "title": "GitHub Copilot 计费革命 // UBB 来了",
-    "description": "A published HTML deck added from a local source file.",
-    "category": "GitHub Copilot",
-    "tags": [
-      "Github",
-      "Copilot",
-      "UBB"
-    ],
-    "audience": "team",
-    "visibility": "public",
-    "path": "slides/copilot-ubb-deck.html",
-    "featured": false,
-    "updated": "2026-05-15"
-  },
-  {
-    "id": "github-copilot-customer-deck",
-    "title": "GitHub Copilot 深度介绍 | AI-Native Software Development",
-    "description": "A published HTML deck added from a local source file.",
-    "category": "GitHub Copilot",
-    "tags": [
-      "Github",
-      "Copilot",
-      "Ai-Native",
-      "Software"
-    ],
-    "audience": "team",
-    "visibility": "public",
-    "path": "slides/github-copilot-customer-deck.html",
-    "featured": false,
-    "updated": "2026-05-19"
-  },
-  {
-    "id": "midea-agent-eval-guardrails",
-    "title": "Agent Evaluation, Guardrails & Observability",
-    "description": "A published HTML deck added from a local source file.",
-    "category": "AI Product & Practice",
-    "tags": [
-      "Agent",
-      "Evaluation",
-      "Guardrails",
-      "Observability"
-    ],
-    "audience": "team",
-    "visibility": "public",
-    "path": "slides/midea-agent-eval-guardrails.html",
-    "featured": false,
-    "updated": "2026-05-27"
-  },
-  {
-    "id": "microsoft-ai-product-team-practices-slide",
-    "title": "微软产品团队在 AI 时代的实践",
-    "description": "A published HTML deck added from a local source file.",
-    "category": "AI Product & Practice",
-    "tags": [
-      "AI"
-    ],
-    "audience": "team",
-    "visibility": "public",
-    "path": "slides/microsoft-ai-product-team-practices-slide.html",
-    "featured": false,
-    "updated": "2026-06-01"
-  },
-  {
-    "id": "copilot-ubb-cost-optimization",
-    "title": "GitHub Copilot 成本优化 · UBB 时代",
-    "description": "A published HTML deck added from a local source file.",
-    "category": "GitHub Copilot",
-    "tags": [
-      "Github",
-      "Copilot",
-      "UBB"
-    ],
-    "audience": "team",
-    "visibility": "public",
-    "path": "slides/copilot-ubb-cost-optimization.html",
-    "featured": false,
-    "updated": "2026-06-04"
-  },
-  {
-    "id": "midea-kuka-ai-image-gallery",
-    "title": "Midea × KUKA AI Image Use Case Gallery",
-    "description": "65 Midea and KUKA AI image use cases generated with gpt-image-2, shown in a three-column clickable review gallery.",
-    "category": "Showcase",
-    "tags": [
-      "Midea",
-      "KUKA",
-      "AI Images",
-      "Foundry"
-    ],
-    "audience": "team",
-    "visibility": "public",
-    "path": "slides/midea-kuka-ai-image-gallery.html",
-    "featured": false,
-    "updated": "2026-07-09"
+    "updated": "2026-03-17"
   }
 ]
