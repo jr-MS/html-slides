@@ -3,566 +3,831 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AI Studio &amp; Slide Atlas — Louise</title>
-  <meta name="description" content="在线 AI Demo 平台、GitHub Copilot 工程实践、Azure AI 架构与产品分享演示文稿总览。" />
+  <title>Louise's AI Sketchbook &amp; Playground</title>
+  <meta name="description" content="Louise 的个人 AI 创意手账：收录在线可体验的 Azure AI Demo 平台、GitHub Copilot 工程实践、架构图谱与产品团队分享。" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Noto+Sans+SC:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf9f6;
-      --bg-subtle: #f3f1eb;
-      --surface: #ffffff;
-      --ink: #0f172a;
-      --ink-soft: #475569;
-      --ink-faint: #64748b;
-      --line: rgba(15, 23, 42, 0.09);
-      --line-strong: rgba(15, 23, 42, 0.16);
-      --accent: #1d4ed8;
-      --accent-dark: #1e3a8a;
-      --accent-soft: #eff6ff;
-      --emerald: #059669;
-      --emerald-soft: #ecfdf5;
-      --amber: #b45309;
-      --amber-soft: #fffbeb;
-      --violet: #6d28d9;
-      --violet-soft: #f5f3ff;
-      --teal: #0f766e;
-      --teal-soft: #f0fdfa;
-      --serif: "Newsreader", Georgia, serif;
-      --sans: "Outfit", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 16px 36px rgba(15, 23, 42, 0.09);
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
+      --paper: #fffdf5;
+      --paper-warm: #fff8e7;
+      --ink: #241e1a;
+      --ink-soft: #54473e;
+      --ink-muted: #6e5f54;
+
+      /* Joyful watercolor / marker palette */
+      --sun: #ffe169;
+      --sun-soft: #fff4bd;
+      --coral: #ff7b6b;
+      --coral-soft: #ffd9d2;
+      --sky: #5cc8ff;
+      --sky-soft: #d7f0ff;
+      --mint: #4cd98c;
+      --mint-soft: #d5f9e3;
+      --lilac: #b98eff;
+      --lilac-soft: #ece0ff;
+      --peach: #ffad66;
+      --peach-soft: #ffe5cc;
+      --lemon: #d9ee6a;
+      --lemon-soft: #f4fad1;
+
+      --display: "Fredoka", "Noto Sans SC", -apple-system, sans-serif;
+      --hand: "Caveat", "Ma Shan Zheng", cursive;
+      --body: "Noto Sans SC", "Fredoka", -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Organic hand-drawn border radii */
+      --wobble-card: 24px 16px 28px 18px / 18px 26px 16px 24px;
+      --wobble-pill: 255px 18px 225px 18px / 18px 225px 18px 255px;
+      --wobble-btn: 18px 10px 20px 12px / 12px 18px 10px 16px;
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
       min-height: 100vh;
       color: var(--ink);
-      font-family: var(--sans);
-      line-height: 1.55;
-      background:
-        radial-gradient(960px 460px at 6% -6%, rgba(29, 78, 216, 0.07), transparent 60%),
-        radial-gradient(840px 420px at 96% 0%, rgba(5, 150, 105, 0.06), transparent 58%),
-        var(--bg);
+      font-family: var(--body);
+      line-height: 1.6;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(640px 440px at 4% 2%, rgba(255, 225, 105, 0.34), transparent 64%),
+        radial-gradient(560px 420px at 96% 5%, rgba(255, 123, 107, 0.24), transparent 62%),
+        radial-gradient(520px 420px at 88% 54%, rgba(92, 200, 255, 0.2), transparent 64%),
+        radial-gradient(580px 440px at 8% 82%, rgba(76, 217, 140, 0.22), transparent 64%),
+        radial-gradient(460px 380px at 56% 96%, rgba(185, 142, 255, 0.2), transparent 64%),
+        radial-gradient(rgba(36, 30, 26, 0.1) 1.15px, transparent 1.15px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+      background-attachment: fixed;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
     .shell {
       width: min(1240px, calc(100vw - 36px));
       margin: 0 auto;
-      padding: 28px 0 72px;
+      padding: 26px 0 84px;
     }
 
-    /* Header */
-    .masthead {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 16px 0 28px;
-      border-bottom: 1px solid var(--line);
-    }
-    .brand {
-      max-width: 680px;
-    }
-    .eyebrow {
-      display: inline-flex;
+    /* ================= HERO SKETCHBOOK SPREAD ================= */
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.85fr);
+      gap: 28px;
       align-items: center;
-      gap: 8px;
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
+      padding: 34px 36px 32px;
+      margin-bottom: 30px;
+      background: #ffffff;
+      border: 2.5px solid var(--ink);
+      border-radius: 30px 22px 34px 24px / 22px 32px 20px 28px;
+      box-shadow: 8px 8px 0 var(--ink);
     }
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2);
+
+    /* Decorative washi tape on hero corners */
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 112px;
+      height: 28px;
+      border: 1.5px solid rgba(36, 30, 26, 0.22);
+      pointer-events: none;
     }
-    h1 {
-      margin: 0 0 10px;
-      font-family: var(--serif);
-      font-size: clamp(30px, 4.2vw, 44px);
-      font-weight: 600;
-      letter-spacing: -0.02em;
+    .hero::before {
+      top: -14px;
+      left: 38px;
+      background: rgba(255, 225, 105, 0.82);
+      transform: rotate(-3.5deg);
+    }
+    .hero::after {
+      bottom: -14px;
+      right: 46px;
+      background: rgba(92, 200, 255, 0.72);
+      transform: rotate(2.8deg);
+    }
+
+    .hero-title {
+      margin: 0 0 14px;
+      font-family: var(--display);
+      font-size: clamp(32px, 4.6vw, 54px);
       line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      color: var(--ink);
     }
-    .subtitle {
-      margin: 0;
-      font-size: 15.5px;
+
+    .marker-highlight {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+      padding: 0 6px;
+    }
+    .marker-highlight::before {
+      content: "";
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      bottom: 4px;
+      height: 42%;
+      background: var(--sun);
+      border-radius: 12px 6px 14px 8px;
+      transform: rotate(-1.2deg);
+      z-index: -1;
+    }
+
+    .hero-lead {
+      margin: 0 0 22px;
+      max-width: 58ch;
+      font-size: 16px;
       color: var(--ink-soft);
     }
 
-    .stats {
+    .hero-stickers {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-    }
-    .stat-chip {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
-      min-width: 112px;
-      box-shadow: var(--shadow-xs);
-    }
-    .stat-num {
-      display: block;
-      font-family: var(--serif);
-      font-size: 24px;
-      font-weight: 600;
-      line-height: 1.1;
-      color: var(--ink);
-    }
-    .stat-label {
-      display: block;
-      margin-top: 4px;
-      font-size: 12px;
-      color: var(--ink-faint);
+      align-items: center;
     }
 
-    /* Sticky Toolbar */
-    .toolbar-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      margin: 22px -12px 28px;
-      padding: 12px;
-      background: rgba(250, 249, 246, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
+    .sticker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border: 2px solid var(--ink);
+      border-radius: var(--wobble-pill);
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 3px 3px 0 var(--ink);
     }
-    .toolbar {
+    .sticker-badge.coral { background: var(--coral-soft); transform: rotate(-1.4deg); }
+    .sticker-badge.sky { background: var(--sky-soft); transform: rotate(1.1deg); }
+    .sticker-badge.mint { background: var(--mint-soft); transform: rotate(-0.8deg); }
+
+    .hand-note {
+      font-family: var(--hand);
+      font-size: 22px;
+      color: var(--ink-soft);
+      margin-left: 6px;
+      transform: rotate(-2deg);
+      display: inline-block;
+    }
+
+    .hero-art {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-art svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      overflow: visible;
+    }
+
+    @keyframes floatDoodle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    .doodle-float {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: floatDoodle 4.6s ease-in-out infinite;
+    }
+    .doodle-float-slow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: floatDoodle 5.8s ease-in-out 0.8s infinite;
+    }
+
+    /* ================= NOTEBOOK INDEX TABS + SEARCH ================= */
+    .filter-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
+      padding: 14px 18px;
+      margin-bottom: 34px;
+      background: rgba(255, 253, 245, 0.94);
+      border: 2px solid var(--ink);
+      border-radius: 22px 18px 24px 16px / 16px 22px 18px 24px;
+      box-shadow: 5px 5px 0 var(--ink);
     }
+
     .tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 9px;
     }
+
     .tab {
       appearance: none;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink-soft);
-      font-family: var(--sans);
+      font-family: var(--body);
       font-size: 13.5px;
-      font-weight: 500;
-      padding: 8px 14px;
-      border-radius: 999px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: var(--wobble-pill);
+      padding: 7px 14px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+      box-shadow: 2.5px 2.5px 0 var(--ink);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, background-color 0.16s ease;
     }
     .tab:hover {
-      color: var(--ink);
-      border-color: var(--line-strong);
-      transform: translateY(-1px);
+      transform: translate(-1px, -2px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .tab:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
     }
     .tab.active {
+      background: var(--tab-bg, var(--sun));
+      transform: translate(-1px, -2px) rotate(-1deg);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .tab-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      background: var(--tab-bg, var(--sun));
+      flex-shrink: 0;
+    }
+    .tab.active .tab-dot {
       background: var(--ink);
-      border-color: var(--ink);
-      color: #ffffff;
     }
     .tab-count {
-      font-family: var(--mono);
-      font-size: 11px;
-      opacity: 0.72;
+      font-size: 12px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(36, 30, 26, 0.1);
     }
 
-    .controls {
+    .search-controls {
       display: flex;
       align-items: center;
       gap: 10px;
-      flex: 1 1 280px;
+      flex: 1 1 250px;
       justify-content: flex-end;
     }
-    .search-box {
+
+    .search-wrap {
       position: relative;
-      flex: 0 1 290px;
+      flex: 0 1 270px;
       width: 100%;
     }
-    .search-box input {
+    .search-wrap input {
       width: 100%;
-      padding: 9px 36px 9px 34px;
-      border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-family: var(--sans);
+      padding: 9px 34px 9px 36px;
+      font-family: var(--body);
       font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: var(--wobble-pill);
       outline: none;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 2.5px 2.5px 0 var(--ink);
+      transition: box-shadow 0.16s ease, background-color 0.16s ease;
     }
-    .search-box input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    .search-wrap input::placeholder {
+      color: var(--ink-muted);
     }
-    .search-icon {
+    .search-wrap input:focus {
+      background: var(--sun-soft);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .search-svg {
       position: absolute;
       left: 12px;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--ink-faint);
-      font-size: 14px;
+      width: 16px;
+      height: 16px;
       pointer-events: none;
     }
-    .kbd-hint {
+    .kbd-key {
       position: absolute;
       right: 11px;
       top: 50%;
       transform: translateY(-50%);
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--ink-faint);
-      border: 1px solid var(--line);
-      border-radius: 5px;
-      padding: 1px 5px;
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      border: 1.5px solid rgba(36, 30, 26, 0.25);
+      border-radius: 6px;
+      padding: 0 5px;
       pointer-events: none;
     }
+
     .sort-select {
       appearance: none;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--ink-soft);
-      font-family: var(--sans);
+      font-family: var(--body);
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 700;
+      color: var(--ink);
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: var(--wobble-pill);
       padding: 9px 14px;
-      border-radius: 999px;
       cursor: pointer;
+      box-shadow: 2.5px 2.5px 0 var(--ink);
       outline: none;
     }
-    .sort-select:focus { border-color: var(--accent); }
+    .sort-select:focus {
+      background: var(--sky-soft);
+    }
 
-    /* Sections */
+    /* ================= SECTIONS ================= */
     .zones {
       display: flex;
       flex-direction: column;
-      gap: 42px;
+      gap: 48px;
     }
-    .zone-head {
+
+    .zone-header {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: flex-end;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 18px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
+      gap: 12px;
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed rgba(36, 30, 26, 0.24);
     }
-    .zone-title-wrap {
+    .zone-title-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
-    .zone-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
+    .zone-pill-icon {
+      width: 38px;
+      height: 38px;
+      border: 2px solid var(--ink);
+      border-radius: 14px 10px 16px 12px;
+      display: grid;
+      place-items: center;
+      box-shadow: 3px 3px 0 var(--ink);
       flex-shrink: 0;
     }
-    .zone-head h2 {
+    .zone-header h2 {
       margin: 0;
-      font-family: var(--serif);
-      font-size: 23px;
-      font-weight: 600;
+      font-family: var(--display);
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 700;
       letter-spacing: -0.015em;
+      line-height: 1.2;
     }
-    .zone-desc {
-      font-size: 13.5px;
-      color: var(--ink-faint);
+    .zone-sub {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--ink-soft);
     }
-    .zone-count {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--ink-faint);
+    .zone-count-tag {
+      font-family: var(--hand);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--zone-tint, var(--sun-soft));
+      border: 1.8px solid var(--ink);
+      border-radius: var(--wobble-pill);
+      padding: 2px 14px;
+      transform: rotate(1.5deg);
     }
 
-    .grid {
+    /* ================= LIVE DEMO BOARD (PINNED SKETCH CARDS) ================= */
+    .demo-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      gap: 24px 22px;
     }
 
-    /* Cards */
-    .card {
+    .demo-card {
       position: relative;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 22px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      box-shadow: var(--shadow-xs);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      padding: 28px 24px 22px;
+      background: var(--card-bg, var(--sun-soft));
+      border: 2.3px solid var(--ink);
+      border-radius: var(--wobble-card);
+      box-shadow: 6px 6px 0 var(--ink);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
     }
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--line-strong);
+    .demo-card:hover {
+      transform: translate(-2px, -4px) rotate(-0.5deg);
+      box-shadow: 9px 9px 0 var(--ink);
     }
-    .card.is-demo {
-      border-top: 3px solid var(--emerald);
-    }
-    .card.is-demo.is-sso {
-      border-top-color: var(--amber);
-    }
-    .card.is-featured {
-      background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
-      border-color: rgba(29, 78, 216, 0.22);
-      border-top: 3px solid var(--accent);
+    .demo-card.is-hero-span {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #fff5be 0%, #ffe6d5 100%);
     }
 
-    .card-top {
+    /* Washi tape on each pinned demo card */
+    .washi-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      width: 86px;
+      height: 22px;
+      background: var(--tape-color, rgba(255, 123, 107, 0.72));
+      border: 1.5px solid rgba(36, 30, 26, 0.22);
+      transform: translateX(-50%) rotate(var(--tape-rot, -2deg));
+      pointer-events: none;
+    }
+
+    .demo-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      min-height: 24px;
+      gap: 10px;
     }
-    .meta-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--ink-faint);
+
+    .doodle-avatar {
+      width: 46px;
+      height: 46px;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 16px 12px 18px 13px;
+      display: grid;
+      place-items: center;
+      box-shadow: 3px 3px 0 var(--ink);
+      flex-shrink: 0;
     }
-    .status-pill {
+    .doodle-avatar svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .stamp {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
+      padding: 4px 11px;
+      border: 2px solid var(--ink);
+      border-radius: var(--wobble-pill);
+      font-size: 12px;
+      font-weight: 700;
+      background: #ffffff;
+      box-shadow: 2px 2px 0 var(--ink);
+      transform: rotate(1.6deg);
     }
-    .status-live {
-      background: var(--emerald-soft);
-      color: var(--emerald);
-    }
-    .status-live::before {
-      content: "";
-      width: 6px;
-      height: 6px;
+    .stamp-dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: var(--emerald);
+      border: 1.5px solid var(--ink);
     }
-    .status-sso {
-      background: var(--amber-soft);
-      color: var(--amber);
-    }
-    .status-sso::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--amber);
-    }
-    .status-new {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-    .status-featured {
-      background: var(--violet-soft);
-      color: var(--violet);
-    }
+    .stamp.live .stamp-dot { background: var(--mint); }
+    .stamp.sso .stamp-dot { background: var(--peach); }
 
-    .card-title {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 600;
-      line-height: 1.38;
+    .demo-title {
+      margin: 4px 0 0;
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
       color: var(--ink);
     }
-    .card-desc {
+    .demo-card.is-hero-span .demo-title {
+      font-size: 24px;
+    }
+
+    .demo-desc {
       margin: 0;
-      font-size: 13.8px;
+      font-size: 14.2px;
       color: var(--ink-soft);
-      line-height: 1.6;
       flex: 1;
     }
+
     .tags {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 2px;
     }
     .tag {
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--ink-faint);
-      background: var(--bg-subtle);
-      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid rgba(36, 30, 26, 0.35);
       border-radius: 999px;
+      padding: 2px 10px;
     }
 
-    .card-actions {
+    .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       padding-top: 10px;
-      margin-top: 4px;
-      border-top: 1px solid var(--line);
+      margin-top: 2px;
+      border-top: 1.5px dashed rgba(36, 30, 26, 0.24);
     }
+
     .btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
+      padding: 8px 16px;
+      border: 2px solid var(--ink);
+      border-radius: var(--wobble-btn);
+      font-size: 13.5px;
+      font-weight: 700;
       text-decoration: none;
-      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
-    }
-    .btn-primary {
-      background: var(--ink);
-      color: #ffffff;
-    }
-    .btn-primary:hover {
-      background: var(--accent);
-      transform: translateY(-1px);
-    }
-    .btn-demo {
-      background: var(--accent);
-      color: #ffffff;
-    }
-    .btn-demo:hover {
-      background: var(--accent-dark);
-      transform: translateY(-1px);
-    }
-    .btn-ghost {
-      background: var(--surface);
       color: var(--ink);
-      border: 1px solid var(--line-strong);
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, background-color 0.16s ease;
     }
-    .btn-ghost:hover {
-      border-color: var(--ink);
-      transform: translateY(-1px);
+    .btn:hover {
+      transform: translate(-1px, -2px);
+      box-shadow: 4.5px 4.5px 0 var(--ink);
+    }
+    .btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1.5px 1.5px 0 var(--ink);
+    }
+    .btn-ink {
+      background: var(--ink);
+      color: #fffdf5;
+    }
+    .btn-ink:hover {
+      background: #3a3029;
+    }
+    .btn-paper {
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .btn-paper:hover {
+      background: var(--sun);
     }
 
-    .empty {
-      text-align: center;
-      padding: 56px 24px;
-      background: var(--surface);
-      border: 1px dashed var(--line-strong);
-      border-radius: var(--radius-lg);
+    /* ================= SLIDE DECK CARDS (COLORFUL NOTEBOOK INDEX) ================= */
+    .deck-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .deck-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 20px 22px;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 20px 14px 22px 16px / 14px 20px 16px 22px;
+      box-shadow: 4.5px 4.5px 0 var(--ink);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .deck-card:hover {
+      background: var(--deck-hover, var(--paper-warm));
+      transform: translate(-2px, -3px) rotate(-0.35deg);
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+
+    .deck-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .deck-date {
+      font-family: var(--hand);
+      font-size: 20px;
+      font-weight: 700;
       color: var(--ink-soft);
     }
-    .empty strong {
+
+    .deck-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border: 1.6px solid var(--ink);
+      border-radius: 999px;
+      background: var(--deck-accent, var(--sky-soft));
+    }
+
+    .deck-title {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .deck-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-soft);
+      flex: 1;
+    }
+
+    .deck-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1.5px dashed rgba(36, 30, 26, 0.18);
+    }
+
+    .deck-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border: 2px solid var(--ink);
+      border-radius: var(--wobble-btn);
+      background: var(--deck-accent, var(--sun-soft));
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 2.5px 2.5px 0 var(--ink);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .deck-link:hover {
+      transform: translate(-1px, -2px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 56px 24px;
+      background: #ffffff;
+      border: 2.5px dashed var(--ink);
+      border-radius: var(--wobble-card);
+      color: var(--ink-soft);
+    }
+    .empty-state strong {
       display: block;
-      font-size: 16px;
+      font-family: var(--display);
+      font-size: 20px;
       color: var(--ink);
       margin-bottom: 6px;
     }
 
+    /* ================= FOOTER ================= */
     footer {
-      margin-top: 56px;
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
+      margin-top: 64px;
+      padding: 22px 26px;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 22px 16px 20px 18px;
+      box-shadow: 5px 5px 0 var(--ink);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      font-size: 13px;
-      color: var(--ink-faint);
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+    .footer-sign {
+      font-family: var(--hand);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
     }
 
-    @media (max-width: 1024px) {
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 1020px) {
+      .hero { grid-template-columns: 1fr; padding: 28px 24px; }
+      .hero-art { display: none; }
+      .demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .demo-card.is-hero-span { grid-column: span 2; }
     }
-    @media (max-width: 640px) {
-      .grid { grid-template-columns: 1fr; }
-      .shell { width: min(100vw - 24px, 1240px); padding-top: 16px; }
-      .controls { justify-content: stretch; }
-      .search-box { flex: 1 1 auto; }
-      .kbd-hint { display: none; }
+    @media (max-width: 720px) {
+      .shell { width: calc(100vw - 24px); padding-top: 18px; }
+      .demo-grid, .deck-grid { grid-template-columns: 1fr; }
+      .demo-card.is-hero-span { grid-column: span 1; }
+      .filter-bar { position: static; }
+      .search-controls { justify-content: stretch; }
+      .search-wrap { flex: 1 1 auto; }
+      .kbd-key { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .doodle-float, .doodle-float-slow { animation: none; }
+      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
   <div class="shell">
-    <header class="masthead">
-      <div class="brand">
-        <div class="eyebrow"><span class="eyebrow-dot"></span>AI DEMOS · ARCHITECTURE · SLIDE ATLAS</div>
-        <h1>AI Studio &amp; Slide Atlas</h1>
-        <p class="subtitle">
-          集中收录可在线体验的 Azure AI Demo 平台、GitHub Copilot 工程最佳实践、Azure 架构解析与产品团队分享演示文稿。
+    <header class="hero">
+      <div>
+        <h1 class="hero-title">
+          Louise 的 <span class="marker-highlight">AI 灵感手账</span> &amp; 作品集
+        </h1>
+        <p class="hero-lead">
+          这里是我平时折腾的各种 AI 在线小平台、架构图谱和团队分享合集。有可以直接上手玩的 Azure Container Apps 原型，也有沉淀下来的方法论与演示文稿——欢迎随便逛逛！
         </p>
+        <div class="hero-stickers">
+          <span class="sticker-badge coral">🎨 <span id="statDemos">-</span> 个在线可玩 Demo</span>
+          <span class="sticker-badge sky">📑 <span id="statDecks">-</span> 份手绘与专题文稿</span>
+          <span class="sticker-badge mint">✨ 当前展示 <span id="statVisible">-</span> 项</span>
+          <span class="hand-note">pick one &amp; play ↓</span>
+        </div>
       </div>
-      <div class="stats" id="stats">
-        <div class="stat-chip">
-          <span class="stat-num" id="statDemos">-</span>
-          <span class="stat-label">在线 AI Demo</span>
-        </div>
-        <div class="stat-chip">
-          <span class="stat-num" id="statDecks">-</span>
-          <span class="stat-label">HTML 演示文稿</span>
-        </div>
-        <div class="stat-chip">
-          <span class="stat-num" id="statVisible">-</span>
-          <span class="stat-label">当前展示</span>
-        </div>
+
+      <!-- Custom Hand-Drawn Desk Doodle Illustration -->
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 340 245" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Soft watercolor blobs behind illustration -->
+          <ellipse cx="165" cy="130" rx="126" ry="86" fill="#FFF3B0" opacity="0.72"/>
+          <circle cx="268" cy="74" r="46" fill="#FFD6CC" opacity="0.78"/>
+          <circle cx="72" cy="176" r="42" fill="#D5F9E3" opacity="0.82"/>
+
+          <!-- Open Sketchbook -->
+          <g transform="rotate(-3 160 135)">
+            <rect x="64" y="64" width="186" height="126" rx="14" fill="#FFFFFF" stroke="#241E1A" stroke-width="3"/>
+            <path d="M157 64 V190" stroke="#241E1A" stroke-width="2.5" stroke-dasharray="5 4"/>
+            <!-- Spiral rings -->
+            <path d="M149 78 C154 74 160 74 165 78 M149 102 C154 98 160 98 165 102 M149 126 C154 122 160 122 165 126 M149 150 C154 146 160 146 165 150 M149 174 C154 170 160 170 165 174" stroke="#241E1A" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Left page doodles: rainbow + squiggle lines -->
+            <path d="M84 114 C88 92 126 92 130 114" stroke="#FF7B6B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M92 114 C95 100 119 100 122 114" stroke="#FFE169" stroke-width="5" stroke-linecap="round"/>
+            <path d="M100 114 C102 108 112 108 114 114" stroke="#5CC8FF" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M82 136 Q106 132 134 137 M82 152 Q112 149 138 152 M82 167 Q100 165 122 168" stroke="#241E1A" stroke-width="2.3" stroke-linecap="round"/>
+            <!-- Right page doodles: sticky note + sparkles -->
+            <rect x="176" y="84" width="54" height="44" rx="7" fill="#D7F0FF" stroke="#241E1A" stroke-width="2.2" transform="rotate(3 203 106)"/>
+            <path d="M186 102 L198 114 L220 94" stroke="#241E1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="178" y="142" width="52" height="28" rx="8" fill="#ECE0FF" stroke="#241E1A" stroke-width="2.2" transform="rotate(-2 204 156)"/>
+            <circle cx="192" cy="156" r="4" fill="#FF7B6B" stroke="#241E1A" stroke-width="1.6"/>
+            <path d="M203 156 H221" stroke="#241E1A" stroke-width="2.3" stroke-linecap="round"/>
+          </g>
+
+          <!-- Floating colorful pencil -->
+          <g class="doodle-float" transform="translate(232 138) rotate(-28)">
+            <rect x="0" y="0" width="76" height="16" rx="4" fill="#FFE169" stroke="#241E1A" stroke-width="2.5"/>
+            <rect x="0" y="0" width="14" height="16" rx="3" fill="#FF7B6B" stroke="#241E1A" stroke-width="2.5"/>
+            <path d="M76 0 L94 8 L76 16 Z" fill="#FFE5CC" stroke="#241E1A" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M88 5.5 L94 8 L88 10.5 Z" fill="#241E1A"/>
+          </g>
+
+          <!-- Floating sparkling star + heart + swirl -->
+          <g class="doodle-float-slow">
+            <path d="M46 66 L52 48 L58 66 L76 72 L58 78 L52 96 L46 78 L28 72 Z" fill="#FF7B6B" stroke="#241E1A" stroke-width="2.3" stroke-linejoin="round"/>
+          </g>
+          <g class="doodle-float">
+            <path d="M276 42 L280 30 L284 42 L296 46 L284 50 L280 62 L276 50 L264 46 Z" fill="#4CD98C" stroke="#241E1A" stroke-width="2.2" stroke-linejoin="round"/>
+          </g>
+          <circle cx="296" cy="96" r="8" fill="#B98EFF" stroke="#241E1A" stroke-width="2.2"/>
+          <circle cx="48" cy="156" r="7" fill="#5CC8FF" stroke="#241E1A" stroke-width="2.2"/>
+          <path d="M74 36 C86 24 104 24 114 36" stroke="#241E1A" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
       </div>
     </header>
 
-    <div class="toolbar-wrap">
-      <div class="toolbar">
-        <nav class="tabs" id="tabs" aria-label="按分类筛选"></nav>
-        <div class="controls">
-          <div class="search-box">
-            <span class="search-icon">⌕</span>
-            <input id="search" type="search" placeholder="搜索平台、主题、标签..." autocomplete="off" />
-            <span class="kbd-hint">/</span>
-          </div>
-          <select id="sort" class="sort-select" aria-label="排序方式">
-            <option value="newest">最新更新</option>
-            <option value="title">按标题排序</option>
-          </select>
+    <div class="filter-bar">
+      <nav class="tabs" id="tabs" aria-label="按分类筛选"></nav>
+      <div class="search-controls">
+        <div class="search-wrap">
+          <svg class="search-svg" viewBox="0 0 24 24" fill="none" stroke="#241E1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20 L16.2 16.2"></path>
+          </svg>
+          <input id="search" type="search" placeholder="找个 Demo 或主题..." autocomplete="off" />
+          <span class="kbd-key">/</span>
         </div>
+        <select id="sort" class="sort-select" aria-label="排序方式">
+          <option value="newest">最新更新</option>
+          <option value="title">按标题排序</option>
+        </select>
       </div>
     </div>
 
     <main>
       <div class="zones" id="zones"></div>
-      <div class="empty" id="empty" hidden>
-        <strong>没有匹配的内容</strong>
-        试试切换分类标签或清空搜索关键词。
+      <div class="empty-state" id="empty" hidden>
+        <strong>哎呀，没找到对应的卡片 ✏️</strong>
+        试试点上面的彩色标签切换分类，或者清空搜索词再看看～
       </div>
     </main>
 
     <footer>
-      <span>Louise · AI Studio &amp; Slide Atlas</span>
-      <span>Hosted on GitHub Pages · 元数据驱动自 <code>slides.json</code></span>
+      <span class="footer-sign">Made with curiosity by Louise ✦</span>
+      <span>GitHub Pages · 数据由 <code>slides.json</code> 驱动</span>
     </footer>
   </div>
 
@@ -570,28 +835,56 @@
     const CATEGORY_META = {
       'Live AI Demos': {
         label: '在线 AI Demo 平台',
-        desc: '部署于 Azure Container Apps / App Service 的可交互原型与工作台',
-        color: '#059669',
+        desc: '部署在 Azure 上的可交互原型，点开就能直接体验',
+        tabBg: '#FF8FA3',
+        tint: '#FFD9D2',
+        icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#241E1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L14.5 9 L21 11.5 L14.5 14 L12 20.5 L9.5 14 L3 11.5 L9.5 9 Z"/></svg>`,
         order: 1
       },
       'GitHub Copilot': {
         label: 'GitHub Copilot',
         desc: 'AI 原生研发范式、OA 工程实践、UBB 计费与成本优化',
-        color: '#1d4ed8',
+        tabBg: '#7CC6FE',
+        tint: '#D7F0FF',
+        icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#241E1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9 L4 12 L8 15 M16 9 L20 12 L16 15 M13.5 6 L10.5 18"/></svg>`,
         order: 2
       },
       'Azure & AI Architecture': {
         label: 'Azure 与 AI 架构',
-        desc: 'Agent 评测与护栏、Azure AI 服务深度解析及行业参考架构',
-        color: '#0f766e',
+        desc: 'Agent 评测护栏、翻译服务深度解析与行业架构图谱',
+        tabBg: '#7AE582',
+        tint: '#D5F9E3',
+        icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#241E1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 H18 A4 4 0 0 0 18.5 10.1 A5.5 5.5 0 0 0 7.8 8.8 A4.5 4.5 0 0 0 6 18 Z"/></svg>`,
         order: 3
       },
       'AI Product & Practice': {
         label: 'AI 产品与实践',
-        desc: '产品与设计团队提效手册、访谈洞察、工具工作流与案例画廊',
-        color: '#6d28d9',
+        desc: '产品与设计提效手册、深度访谈洞察、个人工作流与案例画廊',
+        tabBg: '#C8A2FF',
+        tint: '#ECE0FF',
+        icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#241E1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5 A2.5 2.5 0 0 1 6.5 17 H20"/><path d="M6.5 2 H20 V22 H6.5 A2.5 2.5 0 0 1 4 19.5 V4.5 A2.5 2.5 0 0 1 6.5 2 Z"/></svg>`,
         order: 4
       }
+    };
+
+    const DEMO_PALETTE = [
+      { bg: '#FFF4BD', tape: 'rgba(255, 123, 107, 0.72)', rot: '-2.4deg' },
+      { bg: '#D7F0FF', tape: 'rgba(255, 225, 105, 0.84)', rot: '2.1deg' },
+      { bg: '#D5F9E3', tape: 'rgba(185, 142, 255, 0.72)', rot: '-1.8deg' },
+      { bg: '#FFD9D2', tape: 'rgba(92, 200, 255, 0.76)', rot: '2.6deg' },
+      { bg: '#ECE0FF', tape: 'rgba(76, 217, 140, 0.76)', rot: '-2.2deg' },
+      { bg: '#FFE5CC', tape: 'rgba(255, 123, 107, 0.7)', rot: '1.9deg' },
+      { bg: '#F4FAD1', tape: 'rgba(92, 200, 255, 0.76)', rot: '-1.5deg' }
+    ];
+
+    const DEMO_DOODLES = {
+      'longform-studio-demo': `<svg viewBox="0 0 28 28" fill="none" stroke="#241E1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="20" height="20" rx="4" fill="#FFE169"/><path d="M8 10 H20 M8 15 H16 M8 20 H13"/><circle cx="19" cy="19" r="3" fill="#FF7B6B"/></svg>`,
+      'azure-voice-studio-demo': `<svg viewBox="0 0 28 28" fill="none" stroke="#241E1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="4" width="8" height="13" rx="4" fill="#5CC8FF"/><path d="M6 13 A8 8 0 0 0 22 13 M14 21 V25 M10 25 H18"/></svg>`,
+      'live-speech-desk-demo': `<svg viewBox="0 0 28 28" fill="none" stroke="#241E1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 H7 L10 7 L14 21 L17 11 L20 14 H24" stroke="#241E1A"/><circle cx="14" cy="14" r="11" stroke-dasharray="4 4"/></svg>`,
+      'foundry-image-video-bench': `<svg viewBox="0 0 28 28" fill="none" stroke="#241E1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="22" height="16" rx="4" fill="#FFAD66"/><path d="M11 11 L18 14 L11 17 Z" fill="#FFFFFF"/></svg>`,
+      'foundry-voice-agent-studio': `<svg viewBox="0 0 28 28" fill="none" stroke="#241E1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 C5 7 9 4 14 4 C19 4 23 7 23 12 C23 17 19 20 14 20 L8 24 L9 19 C6.5 17.5 5 15 5 12 Z" fill="#C8A2FF"/><circle cx="11" cy="12" r="1.4" fill="#241E1A"/><circle cx="17" cy="12" r="1.4" fill="#241E1A"/></svg>`,
+      'litellm-copilot-gateway': `<svg viewBox="0 0 28 28" fill="none" stroke="#241E1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3 L6 15 H14 L13 25 L22 13 H14 Z" fill="#FFE169"/></svg>`,
+      'enterprise-account-workbench': `<svg viewBox="0 0 28 28" fill="none" stroke="#241E1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="20" height="15" rx="4" fill="#7AE582"/><path d="M10 8 V6 A2 2 0 0 1 12 4 H16 A2 2 0 0 1 18 6 V8 M4 14 H24"/></svg>`
     };
 
     const tabsEl = document.getElementById('tabs');
@@ -606,92 +899,85 @@
     let allItems = [];
     let activeCategory = 'all';
 
-    function norm(str) {
-      return (str || '').toLowerCase();
-    }
-
-    function parseDate(str) {
-      if (!str) return 0;
-      const t = Date.parse(str);
+    function norm(s) { return (s || '').toLowerCase(); }
+    function parseDate(s) {
+      if (!s) return 0;
+      const t = Date.parse(s);
       return Number.isNaN(t) ? 0 : t;
     }
-
-    function isRecent(dateStr) {
-      const t = parseDate(dateStr);
+    function isRecent(s) {
+      const t = parseDate(s);
       if (!t) return false;
-      const diffDays = (Date.now() - t) / (1000 * 60 * 60 * 24);
-      return diffDays >= -2 && diffDays <= 14;
+      const days = (Date.now() - t) / (1000 * 60 * 60 * 24);
+      return days >= -2 && days <= 14;
     }
-
-    function catMeta(cat) {
-      return CATEGORY_META[cat] || {
-        label: cat || '其他',
-        desc: '',
-        color: '#475569',
-        order: 99
-      };
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
+    function escapeHtml(s) {
+      return String(s || '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
     }
+    function catMeta(cat) {
+      return CATEGORY_META[cat] || {
+        label: cat || '其他',
+        desc: '',
+        tabBg: '#FFE169',
+        tint: '#FFF4BD',
+        icon: '✦',
+        order: 99
+      };
+    }
 
-    function renderCard(item) {
-      const isDemo = item.kind === 'demo' || Boolean(item.url);
+    function renderDemoCard(item, idx) {
+      const pal = DEMO_PALETTE[idx % DEMO_PALETTE.length];
       const isSso = item.status === 'sso';
-      const featured = Boolean(item.featured);
-      const recent = isRecent(item.updated);
+      const isHero = item.id === 'longform-studio-demo';
+      const doodle = DEMO_DOODLES[item.id] || DEMO_DOODLES['longform-studio-demo'];
 
-      const classes = ['card'];
-      if (isDemo) classes.push('is-demo');
-      if (isSso) classes.push('is-sso');
-      if (featured) classes.push('is-featured');
+      const tagsHtml = (item.tags || []).slice(0, 4)
+        .map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join('');
 
-      const leftMeta = isDemo
-        ? escapeHtml(item.host || 'Live Web App')
-        : escapeHtml(item.updated || '');
-
-      let badgeHtml = '';
-      if (isDemo) {
-        badgeHtml = isSso
-          ? '<span class="status-pill status-sso">SSO 登录</span>'
-          : '<span class="status-pill status-live">LIVE</span>';
-      } else if (recent) {
-        badgeHtml = '<span class="status-pill status-new">NEW</span>';
-      } else if (featured) {
-        badgeHtml = '<span class="status-pill status-featured">FEATURED</span>';
-      }
-
-      const tagsHtml = (item.tags || [])
-        .slice(0, 4)
-        .map(tag => `<span class="tag">${escapeHtml(tag)}</span>`)
-        .join('');
-
-      let actionsHtml = '';
-      if (isDemo) {
-        const launchLabel = isSso ? '打开工作台（SSO） ↗' : '打开在线平台 ↗';
-        actionsHtml += `<a class="btn btn-demo" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${launchLabel}</a>`;
-        if (item.detailPath) {
-          actionsHtml += `<a class="btn btn-ghost" href="${escapeHtml(item.detailPath)}">查看方案介绍 →</a>`;
-        }
-      } else {
-        actionsHtml += `<a class="btn btn-primary" href="${escapeHtml(item.path)}" target="_blank" rel="noopener noreferrer">打开演示文稿 →</a>`;
+      const launchLabel = isSso ? '打开工作台（SSO） ↗' : '去体验平台 ↗';
+      let actionsHtml = `<a class="btn btn-ink" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${launchLabel}</a>`;
+      if (item.detailPath) {
+        actionsHtml += `<a class="btn btn-paper" href="${escapeHtml(item.detailPath)}">看方案手记 →</a>`;
       }
 
       return `
-        <article class="${classes.join(' ')}">
-          <div class="card-top">
-            <span class="meta-left">${leftMeta}</span>
-            ${badgeHtml}
+        <article class="demo-card ${isHero ? 'is-hero-span' : ''}" style="--card-bg:${pal.bg};--tape-color:${pal.tape};--tape-rot:${pal.rot}">
+          <span class="washi-tape" aria-hidden="true"></span>
+          <div class="demo-top">
+            <div class="doodle-avatar" aria-hidden="true">${doodle}</div>
+            <span class="stamp ${isSso ? 'sso' : 'live'}">
+              <span class="stamp-dot"></span>
+              ${isSso ? 'SSO 登录' : 'LIVE 可玩'}
+            </span>
           </div>
-          <h3 class="card-title">${escapeHtml(item.title)}</h3>
-          <p class="card-desc">${escapeHtml(item.description)}</p>
+          <h3 class="demo-title">${escapeHtml(item.title)}</h3>
+          <p class="demo-desc">${escapeHtml(item.description)}</p>
           ${tagsHtml ? `<div class="tags">${tagsHtml}</div>` : ''}
-          <div class="card-actions">${actionsHtml}</div>
+          <div class="actions">${actionsHtml}</div>
+        </article>`;
+    }
+
+    function renderDeckCard(item, meta) {
+      const recent = isRecent(item.updated);
+      const tagsHtml = (item.tags || []).slice(0, 3)
+        .map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('');
+
+      return `
+        <article class="deck-card" style="--deck-accent:${meta.tint};--deck-hover:${meta.tint}">
+          <div class="deck-head">
+            <span class="deck-date">${escapeHtml(item.updated || '')}</span>
+            <span class="deck-pill">${recent ? '✨ NEW' : escapeHtml(meta.label)}</span>
+          </div>
+          <h3 class="deck-title">${escapeHtml(item.title)}</h3>
+          <p class="deck-desc">${escapeHtml(item.description)}</p>
+          <div class="deck-footer">
+            <div class="tags">${tagsHtml}</div>
+            <a class="deck-link" href="${escapeHtml(item.path)}" target="_blank" rel="noopener noreferrer">翻开文稿 →</a>
+          </div>
         </article>`;
     }
 
@@ -700,17 +986,18 @@
       for (const item of items) {
         counts.set(item.category, (counts.get(item.category) || 0) + 1);
       }
-      const categories = [...counts.keys()].sort((a, b) => catMeta(a).order - catMeta(b).order || a.localeCompare(b));
+      const cats = [...counts.keys()].sort((a, b) => catMeta(a).order - catMeta(b).order);
 
-      const tabDefs = [
-        { key: 'all', label: '全部 All', count: items.length },
-        ...categories.map(cat => ({ key: cat, label: catMeta(cat).label, count: counts.get(cat) }))
+      const defs = [
+        { key: 'all', label: '全部收藏', count: items.length, bg: '#FFE169' },
+        ...cats.map(c => ({ key: c, label: catMeta(c).label, count: counts.get(c), bg: catMeta(c).tabBg }))
       ];
 
-      tabsEl.innerHTML = tabDefs.map(tab => `
-        <button type="button" class="tab ${activeCategory === tab.key ? 'active' : ''}" data-cat="${escapeHtml(tab.key)}">
-          <span>${escapeHtml(tab.label)}</span>
-          <span class="tab-count">${tab.count}</span>
+      tabsEl.innerHTML = defs.map(d => `
+        <button type="button" class="tab ${activeCategory === d.key ? 'active' : ''}" data-cat="${escapeHtml(d.key)}" style="--tab-bg:${d.bg}">
+          <span class="tab-dot"></span>
+          <span>${escapeHtml(d.label)}</span>
+          <span class="tab-count">${d.count}</span>
         </button>`).join('');
 
       tabsEl.querySelectorAll('.tab').forEach(btn => {
@@ -727,10 +1014,9 @@
       const sortMode = sortEl.value;
 
       const filtered = allItems.filter(item => {
-        const matchCat = activeCategory === 'all' || item.category === activeCategory;
-        if (!matchCat) return false;
+        if (activeCategory !== 'all' && item.category !== activeCategory) return false;
         if (!q) return true;
-        const haystack = norm([
+        const hay = norm([
           item.title,
           item.description,
           item.category,
@@ -738,14 +1024,12 @@
           item.host,
           ...(item.tags || [])
         ].join(' '));
-        return haystack.includes(q);
+        return hay.includes(q);
       });
 
       filtered.sort((a, b) => {
-        if (sortMode === 'title') {
-          return (a.title || '').localeCompare(b.title || '', 'zh-CN');
-        }
-        if (Boolean(b.featured) !== Boolean(a.featured) && a.category === b.category) {
+        if (sortMode === 'title') return (a.title || '').localeCompare(b.title || '', 'zh-CN');
+        if (a.category === b.category && Boolean(b.featured) !== Boolean(a.featured)) {
           return b.featured ? 1 : -1;
         }
         return parseDate(b.updated) - parseDate(a.updated) || (a.title || '').localeCompare(b.title || '', 'zh-CN');
@@ -758,23 +1042,28 @@
         groups.get(key).push(item);
       }
 
-      const orderedGroups = [...groups.entries()].sort((a, b) => catMeta(a[0]).order - catMeta(b[0]).order);
+      const ordered = [...groups.entries()].sort((a, b) => catMeta(a[0]).order - catMeta(b[0]).order);
 
-      zonesEl.innerHTML = orderedGroups.map(([cat, list]) => {
+      zonesEl.innerHTML = ordered.map(([cat, list]) => {
         const meta = catMeta(cat);
+        const isDemoZone = cat === 'Live AI Demos';
+        const cardsHtml = isDemoZone
+          ? `<div class="demo-grid">${list.map((it, idx) => renderDemoCard(it, idx)).join('')}</div>`
+          : `<div class="deck-grid">${list.map(it => renderDeckCard(it, meta)).join('')}</div>`;
+
         return `
           <section class="zone">
-            <div class="zone-head">
+            <div class="zone-header">
               <div>
-                <div class="zone-title-wrap">
-                  <span class="zone-dot" style="background:${meta.color}"></span>
+                <div class="zone-title-row">
+                  <span class="zone-pill-icon" style="background:${meta.tint}">${meta.icon}</span>
                   <h2>${escapeHtml(meta.label)}</h2>
                 </div>
-                ${meta.desc ? `<div class="zone-desc">${escapeHtml(meta.desc)}</div>` : ''}
+                ${meta.desc ? `<p class="zone-sub">${escapeHtml(meta.desc)}</p>` : ''}
               </div>
-              <span class="zone-count">${list.length} 项</span>
+              <span class="zone-count-tag" style="--zone-tint:${meta.tint}">${list.length} items</span>
             </div>
-            <div class="grid">${list.map(renderCard).join('')}</div>
+            ${cardsHtml}
           </section>`;
       }).join('');
 
@@ -797,20 +1086,17 @@
     sortEl.addEventListener('change', applyFilters);
 
     fetch('./slides.json')
-      .then(res => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      })
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(items => {
         allItems = items;
-        const demoCount = items.filter(i => i.kind === 'demo' || i.url).length;
-        statDemos.textContent = demoCount;
-        statDecks.textContent = items.length - demoCount;
+        const demos = items.filter(i => i.kind === 'demo' || i.url).length;
+        statDemos.textContent = demos;
+        statDecks.textContent = items.length - demos;
         renderTabs(items);
         applyFilters();
       })
       .catch(err => {
-        zonesEl.innerHTML = `<div class="empty"><strong>无法加载 slides.json</strong>${escapeHtml(err.message)}</div>`;
+        zonesEl.innerHTML = `<div class="empty-state"><strong>无法加载 slides.json</strong>${escapeHtml(err.message)}</div>`;
       });
   </script>
 </body>
