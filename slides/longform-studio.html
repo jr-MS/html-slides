@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>长图工坊 · Longform Studio — AI 商详长图与系列海报工作台</title>
+  <meta name="description" content="AI 商详长图与系列海报工作台：采用「含字参考稿 → 视觉提取排版 → 无字底图重生 → 工程矢量叠字」方案，兼顾设计表现力与工程级文字可控性。" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Noto+Sans+SC:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-tint: #f3f1eb;
+      --ink: #0f172a;
+      --ink-soft: #475569;
+      --ink-faint: #64748b;
+      --line: rgba(15, 23, 42, 0.09);
+      --line-strong: rgba(15, 23, 42, 0.16);
+      --accent: #1d4ed8;
+      --accent-dark: #1e3a8a;
+      --accent-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --serif: "Newsreader", Georgia, serif;
+      --sans: "Outfit", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(920px 440px at 8% -6%, rgba(29, 78, 216, 0.07), transparent 62%),
+        radial-gradient(760px 420px at 94% 4%, rgba(5, 150, 105, 0.06), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: min(1080px, calc(100vw - 32px));
+      margin: 0 auto;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .back-link:hover {
+      color: var(--ink);
+      border-color: var(--line-strong);
+      transform: translateX(-2px);
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: var(--mono);
+      letter-spacing: 0.02em;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.22);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 40px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-family: var(--serif);
+      font-size: clamp(32px, 5vw, 50px);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .hero-sub {
+      max-width: 740px;
+      margin: 0 0 28px;
+      font-size: 17px;
+      color: var(--ink-soft);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.22);
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(29, 78, 216, 0.28);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+    }
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    /* Key stats */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: 34px 0 12px;
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .metric-val {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .metric-label {
+      font-size: 13px;
+      color: var(--ink-faint);
+    }
+
+    /* Sections */
+    section {
+      padding: 36px 0;
+    }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .sec-tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+    }
+
+    /* Comparison callout */
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .callout-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .callout-card.highlight {
+      border-color: rgba(29, 78, 216, 0.35);
+      background: linear-gradient(180deg, #ffffff, #f8fbff);
+      box-shadow: var(--shadow-md);
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .badge-muted { background: var(--surface-tint); color: var(--ink-soft); }
+    .badge-blue { background: var(--accent-soft); color: var(--accent); }
+    .callout-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .callout-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    /* Pipeline */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .step {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .step h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .step p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    /* Capabilities */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .cap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cap h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .cap p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    /* Tech stack */
+    .arch-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 32px;
+      box-shadow: var(--shadow-sm);
+    }
+    .arch-item h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+    .arch-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    /* Notice */
+    .notice {
+      margin-top: 12px;
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      background: var(--amber-soft);
+      border: 1px solid rgba(180, 83, 9, 0.22);
+      color: #78350f;
+      font-size: 14px;
+    }
+    .notice strong { color: #451a03; }
+
+    /* Footer */
+    footer {
+      margin-top: 32px;
+      padding: 28px 0 48px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-faint);
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 960px) {
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .callout-grid, .cap-grid, .arch-box { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .metrics, .pipeline { grid-template-columns: 1fr; }
+      .hero { padding: 34px 0 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="back-link" href="../index.html">← 返回 AI Demo 与演示总览</a>
+      <span class="live-pill"><span class="live-dot"></span>LIVE ON AZURE CONTAINER APPS</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">AI COMMERCIAL DESIGN · PLAN B ARCHITECTURE</div>
+        <h1>长图工坊 · Longform Studio</h1>
+        <p class="hero-sub">
+          面向电商商品详情页与系列海报的 AI 协同设计工作台。上传产品图、人物素材、说明书 PDF 与可选设计参考，自动完成事实提炼、多屏叙事规划、含字参考稿生成、视觉排版反推与无字底图重生，最终通过工程级矢量叠字输出可原位编辑的高清连续长图。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://ca-longform-dev-bd66.greentree-8fee5241.southeastasia.azurecontainerapps.io/" target="_blank" rel="noopener noreferrer">
+            立即打开在线平台 ↗
+          </a>
+          <a class="btn btn-secondary" href="#workflow">
+            查看核心方案流程 ↓
+          </a>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-val">方案 B</div>
+            <div class="metric-label">先画参考稿，再反推工程排版</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">全屏并发</div>
+            <div class="metric-label">确认方向后一次生成全部内容屏</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">矢量叠字</div>
+            <div class="metric-label">原位双击改字、拖拽、多色与渐变</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">无损导出</div>
+            <div class="metric-label">高清 PNG / JPEG 与项目 ZIP 备份</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <h2>为什么采用「方案 B」架构？</h2>
+          <span class="sec-tag">DESIGN RATIONALE</span>
+        </div>
+        <div class="callout-grid">
+          <div class="callout-card">
+            <span class="badge badge-muted">痛点一 · 纯生图出字</span>
+            <h3>中文易乱码、无法二次修改</h3>
+            <p>直接让图像模型渲染长段中文卖点与参数表，容易出现笔画畸变、错别字与对齐失控；业务方改一个数字就得整张重画。</p>
+          </div>
+          <div class="callout-card">
+            <span class="badge badge-muted">痛点二 · 固定模板套图</span>
+            <h3>版式呆板、图文割裂</h3>
+            <p>预先写死文字坐标再生成背景，构图受限于模板框，难以贴合不同品类商品的视觉节奏、光影层次与创意排版。</p>
+          </div>
+          <div class="callout-card highlight">
+            <span class="badge badge-blue">方案 B · 视觉引导 + 工程叠字</span>
+            <h3>兼顾画面表现力与像素级可控</h3>
+            <p>先由模型生成「含字参考稿」确立最佳构图，再用多模态模型从真实参考稿中提取文字层坐标与样式，随后重生「无字底图」并用前端工程叠字合成。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="workflow">
+        <div class="sec-head">
+          <h2>五步端到端工作流</h2>
+          <span class="sec-tag">END-TO-END PIPELINE</span>
+        </div>
+        <div class="pipeline">
+          <article class="step">
+            <span class="step-num">01 / INGEST</span>
+            <h3>上传多模态资料</h3>
+            <p>支持产品主图、场景/人物图、产品说明书 PDF 及可选风格参考图，自动解析核心卖点与规格参数。</p>
+          </article>
+          <article class="step">
+            <span class="step-num">02 / PLAN</span>
+            <h3>事实提炼与分屏规划</h3>
+            <p>梳理产品事实清单，设计整条长图的叙事结构、视觉气质、分屏节奏与各屏文案；参数屏直接走工程排版跳过生图。</p>
+          </article>
+          <article class="step">
+            <span class="step-num">03 / DRAFT</span>
+            <h3>生成含字参考稿</h3>
+            <p>确认设计方向后生成全部内容屏的含字参考稿，由模型充分释放版面构图、视觉焦点与字号层次表现力。</p>
+          </article>
+          <article class="step">
+            <span class="step-num">04 / EXTRACT</span>
+            <h3>排版提取与无字底图</h3>
+            <p>从真实参考稿中提取精确文字坐标、字号、配色与对齐关系，并参考原图重生干净的无字高清底图。</p>
+          </article>
+          <article class="step">
+            <span class="step-num">05 / EXPORT</span>
+            <h3>工程叠字与高清导出</h3>
+            <p>在连续长图画布上完成原位精修、单屏重绘或底图切换，最终通过 Chromium 渲染无损 PNG / JPEG。</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <h2>核心工作台能力</h2>
+          <span class="sec-tag">STUDIO CAPABILITIES</span>
+        </div>
+        <div class="cap-grid">
+          <div class="cap">
+            <h3>三态视图一键对照</h3>
+            <p>每一屏均可随时切换查看「含字参考稿」「无字底图」与「工程成图」，方便设计师核对构图还原度与文字位置。</p>
+          </div>
+          <div class="cap">
+            <h3>原位双击编辑与样式精修</h3>
+            <p>支持直接在长图画布上双击改字、自由拖拽定位、调整字号行距，以及多色文字片段与双色线性渐变效果。</p>
+          </div>
+          <div class="cap">
+            <h3>单屏定向重绘</h3>
+            <p>对某一屏画面不满意时，无需重跑整条长图，支持针对单屏调整 Prompt 并独立重生底图与参考稿。</p>
+          </div>
+          <div class="cap">
+            <h3>真实 Prompt 透明可改</h3>
+            <p>完整暴露每一步实际发往模型的提示词，支持人工微调后复跑，消除黑盒感，便于沉淀行业风格模板。</p>
+          </div>
+          <div class="cap">
+            <h3>项目 ZIP 备份与迁移</h3>
+            <p>一键导出包含素材、规划、底图与图层坐标的完整项目包，支持跨环境无损导入与二次协作编辑。</p>
+          </div>
+          <div class="cap">
+            <h3>离线流程与成本审计</h3>
+            <p>自动生成离线 HTML 报告，清晰记录每一步的生成耗时、模型调用 Token 消耗与预估费用。</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <h2>技术架构概览</h2>
+          <span class="sec-tag">ARCHITECTURE</span>
+        </div>
+        <div class="arch-box">
+          <div class="arch-item">
+            <h4>Frontend · 画布与交互层</h4>
+            <p>React + Vite 打造的连续长图编辑器，支持矢量文字图层管理、原位编辑、三态视图切换与即时样式预览。</p>
+          </div>
+          <div class="arch-item">
+            <h4>Backend · 编排与合成服务</h4>
+            <p>Python FastAPI 驱动多模态文档解析、AI 规划与生图流水线编排，以及项目数据持久化与 ZIP 归档。</p>
+          </div>
+          <div class="arch-item">
+            <h4>AI Models · Azure 模型节点</h4>
+            <p>通过服务端统一认证接入 Azure 多模态推理与图像生成模型，浏览器不直接持有访问令牌，兼顾安全与可切换性。</p>
+          </div>
+          <div class="arch-item">
+            <h4>Rendering & Hosting · 渲染与部署</h4>
+            <p>基于 Playwright Chromium 实现所见即所得的高清长图导出，云端托管于 Azure Container Apps，同时支持纯本机运行。</p>
+          </div>
+        </div>
+
+        <div class="notice">
+          <strong>使用提示：</strong>AI 重生无字底图时可能微调产品细节、灯光或局部装饰，文字识别与坐标定位亦可能存在细微偏差。正式发布前请人工核对产品外观、核心参数、合规宣称与排版细节。
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>长图工坊 · Longform Studio — 方案概览页</span>
+      <span>
+        <a href="https://ca-longform-dev-bd66.greentree-8fee5241.southeastasia.azurecontainerapps.io/" target="_blank" rel="noopener noreferrer">打开在线平台 ↗</a>
+        &nbsp;·&nbsp;
+        <a href="../index.html">返回总览</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
